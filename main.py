@@ -9,7 +9,7 @@ one_record={}
 try:
     df=pd.read_csv('./data/words_to_learn.csv')
 except FileNotFoundError:
-    df=pd.read_csv('./data/french_words.csv')
+    df=pd.read_csv('./data/English_word.csv')
 finally:
     df_todic=df.to_dict(orient="records")
 
@@ -32,9 +32,9 @@ def change():
 
 def back():
     canva.itemconfig(canva_bg,image=back_bg)
-    canva.itemconfig(language,text="French",fill="white")
+    canva.itemconfig(language,text="Hindi",fill="white")
     canva.itemconfig(Title,text="Is Your Guess Correct ?",fill="yellow")
-    canva.itemconfig(content,text=one_record["French"],fill="white")
+    canva.itemconfig(content,text=one_record["Hindi"],fill="white")
 
 
 # <-------------------UI------------------------>
@@ -61,7 +61,6 @@ right_button.grid(row=2,column=1)
 wrong_bg=PhotoImage(file="./images/wrong.png")
 wrong_button=Button(image=wrong_bg,highlightthickness=0,command=change)
 wrong_button.grid(row=2,column=2)
-
 
 change()
     
